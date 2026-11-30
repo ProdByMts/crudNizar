@@ -33,12 +33,15 @@ class Producto_controller {
         $precioVenta = $_POST['precio_venta'];
         $stock = $_POST['stock'];
         $idCategoria = $_POST['id_categoria'];
+        $vencimiento = !empty($_POST['vencimiento'])
+            ? $_POST['vencimiento'] 
+            : null;
 
         // Primero revisamos que el código no esté repetido (0 = no estamos editando nadie)
         if ($this->model->existeCodigo($codigo, 0)) {
             echo "Error: ya existe un producto con el código " . $codigo;
         } else {
-            $resultado = $this->model->insertProducto($codigo, $nombre, $descripcion, $precioCosto, $precioVenta, $stock, $idCategoria);
+            $resultado = $this->model->insertProducto($codigo, $nombre, $descripcion, $precioCosto, $precioVenta, $stock, $idCategoria, $vencimiento);
 
             if ($resultado) {
                 echo "Producto agregado correctamente";
@@ -59,12 +62,13 @@ class Producto_controller {
         $precioVenta = $_POST['precio_venta'];
         $stock = $_POST['stock'];
         $idCategoria = $_POST['id_categoria'];
+        $vencimiento = $_POST['vencimiento'];
 
         // Revisamos que el código no lo tenga OTRO producto (por eso pasamos $id)
         if ($this->model->existeCodigo($codigo, $id)) {
             echo "Error: otro producto ya tiene el código " . $codigo;
         } else {
-            $resultado = $this->model->updateProducto($id, $codigo, $nombre, $descripcion, $precioCosto, $precioVenta, $stock, $idCategoria);
+            $resultado = $this->model->updateProducto($id, $codigo, $nombre, $descripcion, $precioCosto, $precioVenta, $stock, $idCategoria, $vencimiento);
 
             if ($resultado) {
                 echo "Producto actualizado correctamente";

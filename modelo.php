@@ -61,9 +61,9 @@ class Producto_model {
     }
 
     // CREATE: inserta un nuevo producto en la base de datos
-    public function insertProducto($codigo, $nombre, $descripcion, $precioCosto, $precioVenta, $stock, $idCategoria) {
-        $query = "INSERT INTO productos (codigo, nombre, descripcion, precio_costo, precio_venta, stock, id_categoria)
-                  VALUES (:codigo, :nombre, :descripcion, :precioCosto, :precioVenta, :stock, :idCategoria)";
+    public function insertProducto($codigo, $nombre, $descripcion, $precioCosto, $precioVenta, $stock, $idCategoria, $vencimiento) {
+        $query = "INSERT INTO productos (codigo, nombre, descripcion, precio_costo, precio_venta, stock, id_categoria, vencimiento)
+                  VALUES (:codigo, :nombre, :descripcion, :precioCosto, :precioVenta, :stock, :idCategoria, :vencimiento)";
         $statement = $this->conexion->prepare($query);
         $statement->bindParam(':codigo', $codigo);
         $statement->bindParam(':nombre', $nombre);
@@ -72,16 +72,17 @@ class Producto_model {
         $statement->bindParam(':precioVenta', $precioVenta);
         $statement->bindParam(':stock', $stock);
         $statement->bindParam(':idCategoria', $idCategoria);
+        $statement->bindParam(':vencimiento', $vencimiento);
         $result = $statement->execute();
         return $result;
     }
 
     // UPDATE: modifica un producto existente
-    public function updateProducto($id, $codigo, $nombre, $descripcion, $precioCosto, $precioVenta, $stock, $idCategoria) {
+    public function updateProducto($id, $codigo, $nombre, $descripcion, $precioCosto, $precioVenta, $stock, $idCategoria, $vencimiento) {
         $query = "UPDATE productos
                   SET codigo = :codigo, nombre = :nombre, descripcion = :descripcion,
                       precio_costo = :precioCosto, precio_venta = :precioVenta,
-                      stock = :stock, id_categoria = :idCategoria
+                      stock = :stock, id_categoria = :idCategoria, vencimiento = :vencimiento
                   WHERE id_producto = :id";
         $statement = $this->conexion->prepare($query);
         $statement->bindParam(':id', $id);
@@ -92,6 +93,7 @@ class Producto_model {
         $statement->bindParam(':precioVenta', $precioVenta);
         $statement->bindParam(':stock', $stock);
         $statement->bindParam(':idCategoria', $idCategoria);
+        $statement->bindParam(':vencimiento', $vencimiento, PDO::PARAM_STR);
         $result = $statement->execute();
         return $result;
     }

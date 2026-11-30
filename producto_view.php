@@ -29,6 +29,7 @@ $productos = $productoModel->getProductos();
             <th>Precio venta</th>
             <th>Stock</th>
             <th>Categoría</th>
+            <th>vencimiento</th>
             <th>Acciones</th>
         </tr>
         <?php foreach ($productos as $producto) : ?>
@@ -40,7 +41,9 @@ $productos = $productoModel->getProductos();
             <td><?php echo $producto['precio_venta']; ?></td>
             <td><?php echo $producto['stock']; ?></td>
             <td><?php echo $producto['categoria']; ?></td>
+            <td><?php echo $producto['vencimiento']; ?></td>
             <td>
+                
                 <a href="controlador.php?action=editar&id=<?php echo $producto['id_producto']; ?>">Editar</a>
                 <a href="controlador.php?action=eliminar&id=<?php echo $producto['id_producto']; ?>">Eliminar</a>
             </td>

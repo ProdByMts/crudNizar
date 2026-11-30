@@ -33,6 +33,9 @@ $categorias = $productoModel->getCategorias();
         <label for="stock">Stock:</label>
         <input type="number" name="stock" required><br>
 
+        <label for="vencimiento">Vencimiento:</label>
+        <input type="date" id="vencimiento" name="vencimiento">
+
         <p>
             <label for="id_categoria">Categoría</label><br>
             <select id="id_categoria" name="id_categoria" required>

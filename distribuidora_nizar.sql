@@ -68,6 +68,7 @@ CREATE TABLE productos (
     precio_venta   INT NOT NULL DEFAULT 0,      -- CLP, sin decimales
     stock          INT NOT NULL DEFAULT 0,
     id_categoria   INT NOT NULL,
+    vencimiento INT NOT NULL,
     fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_producto_categoria FOREIGN KEY (id_categoria)
         REFERENCES categorias(id_categoria) ON UPDATE CASCADE ON DELETE RESTRICT
