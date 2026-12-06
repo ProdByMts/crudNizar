@@ -1,0 +1,83 @@
+/* ============================================================================
+   BASE: colores de la marca, tipografías y piezas que comparten la página pública
+   y el panel de administración. Los colores salen del catálogo en PDF.
+   ============================================================================ */
+/* Tipografías incluidas en el proyecto (funcionan sin internet). Licencias en assets/fonts/LICENCIAS.txt */
+@font-face { font-family: "Cormorant Garamond"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fonts/cormorant-garamond-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/poppins-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 500; font-style: normal; font-display: swap; src: url("../fonts/poppins-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/poppins-latin-600-normal.woff2") format("woff2"); }
+
+:root {
+    --crema:        #f6f1e9;   /* fondo del catálogo */
+    --crema-2:      #ede4d4;   /* fondo de secciones alternas */
+    --blanco:       #ffffff;
+    --tinta:        #2b1a12;   /* café casi negro: textos y títulos */
+    --tinta-suave:  #6a5849;   /* textos secundarios */
+    --oro:          #c8913f;   /* dorado de las etiquetas de precio */
+    --oro-claro:    #e5b86c;
+    --oro-texto:    #8a5a12;   /* dorado oscuro, legible como texto sobre crema */
+    --linea:        #e3d8c6;
+    --ok:           #2f6b3a;
+    --error:        #a12d2d;
+    --radio:        14px;
+    --sombra:       0 1px 2px rgba(43, 26, 18, .06), 0 6px 18px rgba(43, 26, 18, .07);
+    --serif:        "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --sans:         "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--tinta);
+    background: var(--crema);
+    -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.15; font-variant-numeric: lining-nums; }  /* números de la misma altura que las letras ("500 ml", no "5oo ml") */
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; }
+button, input, select { font: inherit; color: inherit; }
+
+:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; border-radius: 4px; }
+
+.solo-lector {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+.saltar {
+    position: absolute; left: 8px; top: -60px; z-index: 100;
+    background: var(--tinta); color: var(--crema); padding: 10px 16px; border-radius: 8px; text-decoration: none;
+}
+.saltar:focus { top: 8px; }
+
+/* Botones */
+.boton {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 44px; padding: 10px 22px; border-radius: 999px;
+    border: 2px solid transparent; font-weight: 600; font-size: 15px;
+    text-decoration: none; cursor: pointer; transition: transform .15s, background .15s, box-shadow .15s;
+}
+.boton:hover { transform: translateY(-1px); }
+.boton-oro    { background: var(--oro); color: var(--tinta); }
+.boton-oro:hover { background: var(--oro-claro); }
+.boton-tinta  { background: var(--tinta); color: var(--crema); }
+.boton-tinta:hover { background: #432a1d; }
+.boton-borde  { border-color: var(--tinta); color: var(--tinta); background: transparent; }
+.boton-borde:hover { background: var(--tinta); color: var(--crema); }
+.boton-claro  { background: var(--blanco); border-color: var(--linea); color: var(--tinta); }
+.boton-claro:hover { border-color: var(--tinta-suave); }
+.boton-peligro { background: var(--error); color: #fff; }
+.boton-peligro:hover { background: #8a2222; }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+}

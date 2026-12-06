@@ -1,0 +1,2 @@
+# Estas carpetas no se deben abrir desde el navegador (Apache 2.4 / XAMPP)
+Require all denied

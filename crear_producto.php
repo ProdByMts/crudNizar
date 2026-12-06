@@ -1,55 +1,25 @@
 <?php
-// Esta vista trae las categorías desde el modelo para llenar el <select>
-require_once 'modelo.php';
-$productoModel = new Producto_model();
-$categorias = $productoModel->getCategorias();
+// VISTA: formulario para crear un producto. La abre el controlador (?action=agregar).
+// Recibe $categorias, $form (valores para rellenar) y $errores.
+if (!defined('DESDE_CONTROLADOR')) { header('Location: controlador.php'); exit; }
+
+$titulo = 'Agregar producto';
+require __DIR__ . '/includes/admin_header.php';
 ?>
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <title>Agregar Producto</title>
-</head>
-<body>
-    <h1>Agregar Producto</h1>
+<div class="encabezado">
+    <div>
+        <h1>Agregar producto</h1>
+        <p class="sub">Los campos con * son obligatorios.</p>
+    </div>
+</div>
 
-    <!-- Se declara que la acción se vincula con el controlador, con la acción insertar -->
-    <form action="controlador.php?action=insertar" method="POST">
-        <label for="codigo">Código:</label>
-        <input type="text" name="codigo" required><br>
-
-        <label for="nombre">Nombre:</label>
-        <input type="text" name="nombre" required><br>
-
-        <label for="descripcion">Descripción:</label>
-        <input type="text" name="descripcion"><br>
-
-        <label for="precio_costo">Precio costo (CLP):</label>
-        <input type="number" name="precio_costo" required><br>
-
-        <label for="precio_venta">Precio venta (CLP):</label>
-        <input type="number" name="precio_venta" required><br>
-
-        <label for="stock">Stock:</label>
-        <input type="number" name="stock" required><br>
-
-        <label for="vencimiento">Vencimiento:</label>
-        <input type="date" id="vencimiento" name="vencimiento">
-
-        <p>
-            <label for="id_categoria">Categoría</label><br>
-            <select id="id_categoria" name="id_categoria" required>
-                <option value="">seleccione</option>
-                <?php foreach ($categorias as $categoria) : ?>
-                    <option value="<?php echo $categoria['id_categoria']; ?>"><?php echo $categoria['nombre']; ?></option>
-                <?php endforeach; ?>
-            </select>
-        </p>
-
-        <input type="submit" value="Guardar">
-    </form>
-
-    <br>
-    <a href="controlador.php?action=listar">Volver al listado</a>
-</body>
-</html>
+<!-- El formulario se vincula con el controlador, con la acción "insertar".
+     enctype multipart es necesario para poder subir la foto. -->
+<form class="formulario" action="controlador.php?action=insertar" method="POST" enctype="multipart/form-data" novalidate>
+    <?php require __DIR__ . '/includes/_form_producto.php'; ?>
+    <div class="botones">
+        <button type="submit" class="boton boton-oro">Guardar producto</button>
+        <a class="boton boton-claro" href="controlador.php?action=listar">Cancelar</a>
+    </div>
+</form>
+<?php require __DIR__ . '/includes/admin_footer.php'; ?>
