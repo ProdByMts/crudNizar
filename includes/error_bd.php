@@ -16,7 +16,7 @@ require_once __DIR__ . '/../config.php';
     <p>Revisa estas tres cosas, en este orden:</p>
     <ol>
         <li>En el panel de XAMPP, <strong>MySQL</strong> debe estar en verde (botón <em>Start</em>).</li>
-        <li>En phpMyAdmin, importa <code>sql/distribuidora_nizar.sql</code> (pestaña <em>Importar</em>). Crea la base <code><?= e(DB_NAME) ?></code>.</li>
+        <li>En phpMyAdmin, importa en este orden (pestaña <em>Importar</em>): <code>sql/01_distribuidora_nizar.sql</code>, <code>02_triggers.sql</code>, <code>03_procedimientos.sql</code> y, si quieres datos de prueba, <code>04_demo_datos.sql</code>. El primero crea la base <code><?= e(DB_NAME) ?></code>.</li>
         <li>En <code>config.php</code>, el usuario y la contraseña deben ser los de tu XAMPP (por defecto <code>root</code> sin contraseña).</li>
     </ol>
 </main>

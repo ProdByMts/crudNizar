@@ -6,8 +6,8 @@
 //            -> INSERT/UPDATE/DELETE -> mensaje de éxito o de error
 // ============================================================================
 define('DESDE_CONTROLADOR', true);   // las vistas revisan esto para no abrirse sueltas
-session_start();                      // la sesión guarda el token anti-CSRF
-require_once __DIR__ . '/modelo.php';
+require_once __DIR__ . '/includes/auth.php';   // login, roles y sesión (la sesión también guarda el token anti-CSRF)
+iniciar_sesion();
 
 class Producto_controller {
     private $model;
@@ -317,6 +317,14 @@ class Producto_controller {
 $action = $_GET['action'] ?? 'listar';
 
 try {
+    // PERMISOS: cualquier empleado con sesión puede VER la lista de productos (el Vendedor la consulta para vender);
+    // crear, editar, ocultar y eliminar son solo del Administrador.
+    if (!in_array($action, ['agregar', 'insertar', 'editar', 'actualizar', 'confirmar_eliminar', 'eliminar', 'ocultar'], true)) {
+        $action = 'listar';
+        exigir_login();
+    } else {
+        exigir_rol(['Administrador']);
+    }
     $productoController = new Producto_controller();   // aquí se abre la conexión: si MySQL está apagado, cae en el catch
     switch ($action) {
         case 'agregar':            $productoController->mostrarFormulario();       break;

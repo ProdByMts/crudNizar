@@ -4,6 +4,7 @@
 if (!defined('DESDE_CONTROLADOR')) { header('Location: controlador.php'); exit; }
 
 $titulo = 'Editar producto';
+$menu = 'productos';
 require __DIR__ . '/includes/admin_header.php';
 ?>
 <div class="encabezado">

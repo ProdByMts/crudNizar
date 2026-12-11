@@ -1,0 +1,2 @@
+# Las vistas solo se abren desde los controladores
+Require all denied

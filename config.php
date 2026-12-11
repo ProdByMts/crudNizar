@@ -26,6 +26,11 @@ const MOSTRAR_DISPONIBILIDAD = false;
 // IVA de Chile (para calcular el margen neto: precio con IVA / 1,19)
 const IVA = 0.19;
 
+// --- Reglas del sistema ---------------------------------------------------------
+const STOCK_BAJO     = 10;                 // el panel avisa los productos con esta cantidad o menos
+const SESION_MINUTOS = 120;                // sin actividad durante este tiempo, se cierra la sesión
+const RUT_MOSTRADOR  = '66.666.666-6';     // "cliente mostrador": RUT genérico del SII para boletas sin datos
+
 // ============================================================================
 //  FUNCIONES AUXILIARES (las usan las páginas)
 // ============================================================================
@@ -73,4 +78,49 @@ function csrf_token() {
 
 function csrf_valido() {
     return isset($_POST['csrf'], $_SESSION['csrf']) && hash_equals($_SESSION['csrf'], $_POST['csrf']);
+}
+
+// ---- Fechas y RUT ------------------------------------------------------------------
+function fecha_corta($valor) { return $valor ? date('d-m-Y', strtotime($valor)) : ''; }
+function fecha_hora($valor)  { return $valor ? date('d-m-Y H:i', strtotime($valor)) : ''; }
+
+// Deja solo dígitos y K:  "12.345.678-5" -> "123456785"
+function rut_limpiar($rut) {
+    return strtoupper(preg_replace('/[^0-9kK]/', '', (string) $rut));
+}
+
+// Valida el dígito verificador con el algoritmo módulo 11 (el del Registro Civil / SII).
+function rut_valido($rut) {
+    $r = rut_limpiar($rut);
+    if (!preg_match('/^[0-9]{7,8}[0-9K]$/', $r)) {
+        return false;
+    }
+    $cuerpo = substr($r, 0, -1);
+    $suma = 0;
+    $multiplicador = 2;
+    for ($i = strlen($cuerpo) - 1; $i >= 0; $i--) {
+        $suma += (int) $cuerpo[$i] * $multiplicador;
+        $multiplicador = $multiplicador === 7 ? 2 : $multiplicador + 1;
+    }
+    $resto = 11 - ($suma % 11);
+    $esperado = $resto === 11 ? '0' : ($resto === 10 ? 'K' : (string) $resto);
+    return substr($r, -1) === $esperado;
+}
+
+// "123456785" -> "12.345.678-5"
+function rut_formatear($rut) {
+    $r = rut_limpiar($rut);
+    return number_format((int) substr($r, 0, -1), 0, '', '.') . '-' . substr($r, -1);
+}
+
+// ---- Mensajes que sobreviven a una redirección (Post/Redirect/Get) ---------------------
+// flash('ok', 'Guardado')  ->  se muestra una vez en la pantalla siguiente (lo imprime admin_header.php)
+function flash($tipo, $texto) {
+    $_SESSION['flash'][] = ['tipo' => $tipo, 'texto' => $texto];
+}
+
+function flash_leer() {
+    $mensajes = $_SESSION['flash'] ?? [];
+    unset($_SESSION['flash']);
+    return $mensajes;
 }

@@ -3,6 +3,8 @@
 if (!defined('DESDE_CONTROLADOR')) { header('Location: controlador.php'); exit; }
 
 $titulo = 'Productos';
+$menu = 'productos';
+$esAdmin = es_admin();   // el Vendedor ve el catálogo pero no costos, márgenes ni botones de edición
 $sinCosto = 0;
 $sinStock = 0;
 $ocultos = 0;
@@ -16,9 +18,9 @@ require __DIR__ . '/includes/admin_header.php';
 <div class="encabezado">
     <div>
         <h1>Productos</h1>
-        <p class="sub">Aquí cargas y corriges lo que se ve en el catálogo público.</p>
+        <p class="sub"><?= $esAdmin ? 'Aquí cargas y corriges lo que se ve en el catálogo público.' : 'Consulta de precios y stock (solo lectura).' ?></p>
     </div>
-    <a class="boton boton-oro" href="controlador.php?action=agregar">+ Agregar producto</a>
+    <?php if ($esAdmin) : ?><a class="boton boton-oro" href="controlador.php?action=agregar">+ Agregar producto</a><?php endif; ?>
 </div>
 
 <?php if ($mensaje) : ?>
@@ -29,7 +31,7 @@ require __DIR__ . '/includes/admin_header.php';
 
 <ul class="resumen" aria-label="Resumen del inventario">
     <li><strong><?= count($productos) ?></strong> productos</li>
-    <li><strong><?= $sinCosto ?></strong> sin costo cargado</li>
+    <?php if ($esAdmin) : ?><li><strong><?= $sinCosto ?></strong> sin costo cargado</li><?php endif; ?>
     <li><strong><?= $sinStock ?></strong> con stock 0</li>
     <li><strong><?= $ocultos ?></strong> ocultos</li>
 </ul>
@@ -50,13 +52,13 @@ require __DIR__ . '/includes/admin_header.php';
                 <th scope="col">Código</th>
                 <th scope="col">Producto</th>
                 <th scope="col">Categoría</th>
-                <th scope="col" class="num">Costo neto</th>
+                <?php if ($esAdmin) : ?><th scope="col" class="num">Costo neto</th><?php endif; ?>
                 <th scope="col" class="num">Venta</th>
-                <th scope="col" class="num">Margen</th>
+                <?php if ($esAdmin) : ?><th scope="col" class="num">Margen</th><?php endif; ?>
                 <th scope="col" class="num">Stock</th>
                 <th scope="col">Vence</th>
                 <th scope="col">Estado</th>
-                <th scope="col">Acciones</th>
+                <?php if ($esAdmin) : ?><th scope="col">Acciones</th><?php endif; ?>
             </tr>
         </thead>
         <tbody>
@@ -76,16 +78,18 @@ require __DIR__ . '/includes/admin_header.php';
                     <?php if ($producto['marca']) : ?><small class="marca"><?= e($producto['marca']) ?></small><?php endif; ?>
                 </td>
                 <td><?= e($producto['categoria']) ?></td>
-                <td class="num"><?= (int) $producto['precio_costo'] === 0 ? '<span class="falta">sin cargar</span>' : e(clp($producto['precio_costo'])) ?></td>
+                <?php if ($esAdmin) : ?><td class="num"><?= (int) $producto['precio_costo'] === 0 ? '<span class="falta">sin cargar</span>' : e(clp($producto['precio_costo'])) ?></td><?php endif; ?>
                 <td class="num"><?= e(clp($producto['precio_venta'])) ?></td>
-                <td class="num"><?= $margen === null ? '<span class="falta">—</span>' : e(number_format($margen, 1, ',', '.')) . ' %' ?></td>
+                <?php if ($esAdmin) : ?><td class="num"><?= $margen === null ? '<span class="falta">—</span>' : e(number_format($margen, 1, ',', '.')) . ' %' ?></td><?php endif; ?>
                 <td class="num"><?= (int) $producto['stock'] ?></td>
                 <td><?= $producto['vencimiento'] ? e(date('d-m-Y', strtotime($producto['vencimiento']))) : '<span class="falta">—</span>' ?></td>
                 <td><span class="etiqueta <?= (int) $producto['activo'] ? 'etiqueta-ok' : 'etiqueta-off' ?>"><?= (int) $producto['activo'] ? 'Visible' : 'Oculto' ?></span></td>
+                <?php if ($esAdmin) : ?>
                 <td class="acciones">
                     <a href="controlador.php?action=editar&amp;id=<?= (int) $producto['id_producto'] ?>">Editar</a>
                     <a class="peligro" href="controlador.php?action=confirmar_eliminar&amp;id=<?= (int) $producto['id_producto'] ?>">Eliminar</a>
                 </td>
+                <?php endif; ?>
             </tr>
         <?php endforeach; ?>
         </tbody>

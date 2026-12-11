@@ -265,7 +265,7 @@ function disponibilidad($stock) {
 <footer class="pie">
     <div class="contenedor pie-fila">
         <p>&copy; <?= date('Y') ?> <?= e(NEGOCIO_NOMBRE) ?> · Precios en pesos chilenos (CLP).</p>
-        <a href="controlador.php?action=listar">Administración</a>
+        <a href="panel.php">Acceso empleados</a>
     </div>
 </footer>
 
